@@ -1,0 +1,25 @@
+{
+  "slot": "E33-AM",
+  "calls": [
+    {
+      "id": "Ridge",
+      "slot": "E33-AM",
+      "start": 0,
+      "end": 200,
+      "reply": "confirmed"
+    },
+    {
+      "id": "Cedar",
+      "slot": "E33-AM",
+      "start": 40,
+      "end": 240,
+      "reply": "unavailable"
+    }
+  ],
+  "saved": [
+    {
+      "id": "Ridge",
+      "slot": "E33-AM"
+    }
+  ]
+}

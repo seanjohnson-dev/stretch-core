@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Check two overlapping booking replies against the saved owner. Try a fictional collision locally in your browser."><title>Stretch Core · The last excavator</title>
+<link rel="stylesheet" href="demo.css"></head><body>
+<header><strong><span>///</span> Stretch <b>Core</b></strong><small>Offline · Fictional bookings</small></header>
+<main>
+<p class="label">COLLISION TEST &nbsp; / &nbsp; 01</p>
+<h1>One excavator. Two callers.</h1>
+<p class="intro">Ridge and Cedar want the same morning shift. Does each reply match the booking register?</p>
+<div class="modes" aria-label="Booking behaviour" role="group">
+<button data-mode="promise" aria-pressed="true">Two promises</button>
+<button data-mode="duplicate" aria-pressed="false">Double booking</button>
+<button data-mode="guarded" aria-pressed="false">Guarded booking</button>
+</div>
+<div class="control"><label for="gap">Arrival gap <output for="gap" id="ms">40 ms</output></label>
+<input id="gap" type="range" min="0" max="400" step="10" value="40">
+<button class="primary" id="run">Run again →</button></div>
+<div class="paper" aria-live="polite">
+<div id="summary"><b id="verdict">READY</b><strong id="headline">Run the two requests to compare their receipts.</strong></div>
+<div class="facts" id="facts"></div>
+<noscript>This example needs JavaScript enabled to run locally.</noscript><p id="why">Each call takes 200 ms on a simulated clock. A gap below 200 ms makes them overlap.</p>
+</div>
+<p class="hint">Simulated timing · Try <strong>Guarded booking</strong> to see a matching receipt, or set the gap to 200 ms to separate the calls.</p>
+<details id="events" hidden><summary>See the event order</summary><ol id="trace"></ol></details>
+<details><summary>Check your own evidence</summary>
+<p>Paste two anonymized calls and the final rows for one initially empty slot. Results stay in this tab. Use simple IDs and millisecond times from the same clock.</p>
+<textarea spellcheck="false" autocomplete="off" id="data" aria-label="Evidence JSON" maxlength="65536"></textarea>
+<div class="tools"><button id="audit">Check JSON</button><button id="copy">Load last demo</button></div><p id="custom" role="status"></p>
+</details>
+<footer>Stretch Core · A local demonstration of one booking rule. No external service is called.</footer>
+</main>
+<script src="stretch.js"></script><script src="demo.js"></script></body></html>
