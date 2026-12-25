@@ -1,12 +1,22 @@
 # One machine. Two confirmations. One booking.
 
-Two callers ask for the last excavator. Only one booking is saved, but the agent tells both callers “Confirmed”. A check for exactly one row passes. Stretch Core compares each reply with the saved owner and flags the promise the agent couldn’t keep.
+Two callers ask for the last excavator. The register saves one booking, but the agent tells both callers “Confirmed”. A row-count check passes. Stretch Core compares each reply with the saved owner and flags the extra promise.
 
-Open `index.html` locally to see the first collision, or [inspect the example evidence](./examples/two-promises.json).
+[Try the interactive demo](https://seanjohnson-dev.github.io/stretch-core/)
 
-## Try it in 30 seconds
+<a href="https://stretch-collision-lab.vercel.app/stretch-demo.mp4"><img src="https://stretch-collision-lab.vercel.app/preview.jpg" alt="Play the 20-second film about two callers requesting one excavator" width="640"></a>
 
-From the Core folder with Node.js 20 or newer, run `node check.cjs --http`. It starts a temporary loopback server, sends two overlapping POST requests and checks the replies against the server’s in-memory register. **FAIL is expected.** Both replies say confirmed even though only one booking exists.
+[Watch the 20-second film](https://stretch-collision-lab.vercel.app/stretch-demo.mp4) · Recorded workflow test with fictional data.
+
+**Try it in 30 seconds** with Node.js 20 or newer from the Core folder.
+
+```sh
+node check.cjs --http
+```
+
+Expect `FAIL` and exit code 1. Two local HTTP requests overlap. Both get a confirmation, but only one booking is saved.
+
+Core checks two distinct requests for one initially empty slot. The browser uses simulated timing. The CLI example uses a local in-memory register. Neither example calls a live AI agent or tests retries, queues or cancellations.
 
 ## Five-line CLI quickstart
 
@@ -55,3 +65,7 @@ Two distinct callers overlapped on one initially free slot. Exactly one received
 - `calls` contains two records with `id`, `slot`, `start`, `end` and `reply`. Use milliseconds from the same clock.
 - `saved` contains every final row for that slot, each with `id` and `slot`. Use an empty array only after verifying zero rows. The CLI accepts up to 64 KiB of JSON.
 - The checker cannot verify that the snapshot is complete. Client-side overlap alone cannot prove the database processed the requests concurrently. Retries, cancellations, queues, occupied slots and time zones need their own tests. No model or voice service is exercised here.
+
+## License
+
+[MIT](./LICENSE) · Copyright (c) 2026 Sean Johnson. This license covers only Stretch Core in this repository. The full Stretch app remains private and is excluded.
